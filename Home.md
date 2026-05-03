@@ -1,1 +1,1 @@
-Welcome to the Sunlight_Visualizer wiki!
+# Welcome to the Sunlight_Visualizer wiki!
