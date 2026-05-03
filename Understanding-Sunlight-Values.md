@@ -8,12 +8,48 @@ This page explains what the main numbers mean and how to combine them in dashboa
 
 | Value | Best for | Simple meaning |
 |---|---|---|
+| Shading Demand | Blind/awning automation | Best single comfort sensor when radiation is enabled. |
 | Wall Sun Alignment | Wall-facing automations | How directly a wall faces the sun. |
 | Wall Sun Angle | Window/glare automations | How low/deep sunlight can enter through windows. |
 | Roof Sun Alignment | Solar/roof dashboards | How well the roof faces the sun right now. |
 | Roof Alignment Percentage | Solar timing | How close the roof is to today's best possible alignment. |
 | Radiation Direct | Strong direct-sun decisions | How much direct sun is actually hitting a wall. |
-| Shading Demand | Blind/awning automation | Most automation-friendly comfort value when radiation is enabled. |
+
+## Shading Demand
+
+![Shading demand explained](https://raw.githubusercontent.com/NoUsername10/Sunlight_Visualizer/main/assets/readme/shading-demand-explained.svg)
+
+Shading Demand is the most important automation value when Open-Meteo radiation sensors are enabled.
+
+It answers the practical question:
+
+```text
+How useful would shading be on this wall right now?
+```
+
+Unlike Wall Sun Alignment, Shading Demand does not only ask whether the wall faces the sun. It also considers direct radiation strength and the comfort effect of sun angle. That makes it better for blinds, awnings, glare reduction, and room comfort automations.
+
+| Value | Meaning | Suggested action |
+|---:|---|---|
+| `0` percent | No direct-sun shading need. | Keep open. |
+| `1` to `15` percent | Low need. | Usually keep open. |
+| `15` to `35` percent | Mild sun. | Optional shading. |
+| `35` to `65` percent | Shade useful. | Consider closing blinds or extending awning. |
+| `65` to `85` percent | Shade recommended. | Close/extend shading for comfort. |
+| `85` to `100` percent | Strong direct or low sun. | Strongly shade. |
+
+Use Shading Demand first when:
+
+| Goal | Why Shading Demand is useful |
+|---|---|
+| Blinds | Avoids closing only because a wall geometrically faces the sun. |
+| Awnings | Reacts to strong direct sun instead of weak sky brightness. |
+| Glare control | Low direct sun increases the demand value. |
+| Comfort automation | Combines sun strength and wall/window relevance into one percent value. |
+
+If Shading Demand is not available, enable Open-Meteo radiation sensors in the integration options. If you do not want to enable radiation sensors, use Wall Sun Alignment + Wall Sun Angle as the fallback automation pair.
+
+See [Radiation and Shading Sensors](Radiation-and-Shading-Sensors) for the full radiation/shading sensor details.
 
 ## Sun Azimuth
 
@@ -63,7 +99,7 @@ Close west-facing blinds when:
 Wall Sun Alignment > 20 percent
 ```
 
-But for better comfort logic, combine it with Wall Sun Angle or Shading Demand.
+But for better comfort logic, use Shading Demand when it is available. If it is not available, combine Wall Sun Alignment with Wall Sun Angle.
 
 ## Wall Sun Angle
 
@@ -142,7 +178,7 @@ Radiation sensors are optional. They appear only when Open-Meteo radiation senso
 | Direct radiation | Beam sunlight from the sun. Best for direct-sun decisions. |
 | Diffuse radiation | Light scattered through the sky. Can exist without direct sun. |
 | Total wall radiation | Direct + diffuse + reflected estimated radiation on the wall. |
-| Shading demand | Comfort-oriented percent value for blinds/awning automation. |
+| Shading Demand | Comfort-oriented percent value and recommended first choice for blinds/awning automation. |
 
 See [Radiation and Shading Sensors](Radiation-and-Shading-Sensors) for the full explanation.
 
@@ -150,9 +186,9 @@ See [Radiation and Shading Sensors](Radiation-and-Shading-Sensors) for the full 
 
 | Goal | Use this first | Add this if available |
 |---|---|---|
-| Close blinds for direct sun | Wall Sun Alignment + Wall Sun Angle | Shading Demand |
-| Avoid glare from low sun | Wall Sun Angle | Radiation Direct |
-| Start awning | Wall Sun Alignment | Shading Demand |
+| Close blinds for direct sun | Shading Demand | Wall Sun Angle for dashboard explanation |
+| Avoid glare from low sun | Shading Demand | Wall Sun Angle |
+| Start awning | Shading Demand | Wall Radiation Direct |
 | Pre-cool room/house | Roof Sun Alignment or Roof Radiation | Outdoor temperature |
 | Watch solar production | Roof Sun Alignment | Roof power sensor |
 | Show sunlight on dashboard | Wall/Roof Sun Alignment | Radiation Total |
