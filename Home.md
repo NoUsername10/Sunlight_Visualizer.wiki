@@ -10,16 +10,25 @@ This wiki is intentionally more detailed than the README. It explains what each 
 
 If you are installing for the first time:
 
-1. Read [Installation and Quick Start](Installation-and-Quick-Start).
-2. Set your house direction, roof direction, and location in [Location and Orientation Setup](Location-and-Orientation-Setup).
-3. Learn the main sensor values in [Understanding Sunlight Values](Understanding-Sunlight-Values).
-4. Add and tune the card with [Lovelace Card Manual](Lovelace-Card-Manual).
-5. Build automations from [Automation Examples](Automation-Examples).
+1. Read [First Time Setup](First-Time-Setup).
+2. Get the integration and card working with the default/simple settings.
+3. Enable Shading Demand if you want blinds or awning automations.
+4. Use the deeper pages only when you want to tune or understand a specific value.
+
+## Quick Reading Paths
+
+| User goal | Read these pages |
+|---|---|
+| I just want it working | [First Time Setup](First-Time-Setup), then [Troubleshooting](Troubleshooting) if needed. |
+| I want blinds/awning automation | [First Time Setup](First-Time-Setup), then [Understanding Sunlight Values](Understanding-Sunlight-Values), then [Automation Examples](Automation-Examples). |
+| I want solar/grid display | [First Time Setup](First-Time-Setup), then [Energy HUD and Power Flow](Energy-HUD-and-Power-Flow). |
+| I need to fix wrong wall/roof direction | [Location and Orientation Setup](Location-and-Orientation-Setup), then [Troubleshooting](Troubleshooting). |
 
 ## Manual Pages
 
 | Page | What it explains |
 |---|---|
+| [First Time Setup](First-Time-Setup) | The shortest GUI-first path from install to a working card and first useful automation. |
 | [Installation and Quick Start](Installation-and-Quick-Start) | HACS install, adding the integration, adding the card, first checks. |
 | [Location and Orientation Setup](Location-and-Orientation-Setup) | Home/zone location, house angle, compass presets, roof direction, tilt, update interval. |
 | [Understanding Sunlight Values](Understanding-Sunlight-Values) | Wall alignment, wall sun angle, roof alignment, azimuth, elevation, and how to read them together. |
@@ -29,6 +38,7 @@ If you are installing for the first time:
 | [Energy HUD and Power Flow](Energy-HUD-and-Power-Flow) | Solar/home/grid values, roof power, grid flow, powerline pulses, compact HUD behavior. |
 | [Automation Examples](Automation-Examples) | Ready-to-adapt Home Assistant automations for blinds, awnings, HVAC, solar checks, and alerts. |
 | [Troubleshooting](Troubleshooting) | Fix card loading, wrong direction, missing entities, radiation issues, performance, and upload mistakes. |
+| [Upload to GitHub Wiki](Upload-to-GitHub-Wiki) | How to paste these local pages into the GitHub Wiki web editor. |
 
 ## What Sunlight Visualizer Creates
 
