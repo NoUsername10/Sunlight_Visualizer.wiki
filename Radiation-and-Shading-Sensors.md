@@ -33,7 +33,7 @@ If a fetch fails, the integration keeps using the latest successful same-day for
 
 ## Direct vs Total Wall Radiation
 
-![Wall radiation explained](https://raw.githubusercontent.com/NoUsername10/Sunlight_Visualizer/main/assets/readme/shading-demand-explained.svg)
+![Wall radiation explained](https://raw.githubusercontent.com/NoUsername10/Sunlight_Visualizer/main/assets/readme/radiation-types-explained.svg)
 
 | Sensor type | Unit | Meaning | Automation use |
 |---|---:|---|---|
