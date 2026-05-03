@@ -51,16 +51,31 @@ Sunlight Visualizer has two parts:
 
 ## Main Visual Guides
 
-These SVG diagrams are used throughout the manual:
+Use these diagrams as a quick visual reference for the main Sunlight Visualizer sensor groups.
 
-| Guide | Link |
-|---|---|
-| Sensor overview | ![Sensor overview](https://raw.githubusercontent.com/NoUsername10/Sunlight_Visualizer/main/assets/readme/sensor-guide-overview.svg) |
-| Wall sunlight alignment | ![Wall sunlight](https://raw.githubusercontent.com/NoUsername10/Sunlight_Visualizer/main/assets/readme/wall-sunlight-explained.svg) |
-| Wall sun angle | ![Wall sun angle](https://raw.githubusercontent.com/NoUsername10/Sunlight_Visualizer/main/assets/readme/wall-sun-angle-explained.svg) |
-| Radiation types | ![Radiation types](https://raw.githubusercontent.com/NoUsername10/Sunlight_Visualizer/main/assets/readme/radiation-types-explained.svg) |
-| Shading demand | ![Shading demand](https://raw.githubusercontent.com/NoUsername10/Sunlight_Visualizer/main/assets/readme/shading-demand-explained.svg) |
-| Roof radiation | ![Roof radiation](https://raw.githubusercontent.com/NoUsername10/Sunlight_Visualizer/main/assets/readme/roof-radiation-explained.svg) |
+### Sensor Overview
+
+![Sensor overview](https://raw.githubusercontent.com/NoUsername10/Sunlight_Visualizer/main/assets/readme/sensor-guide-overview.svg)
+
+### Wall Sunlight Alignment
+
+![Wall sunlight alignment](https://raw.githubusercontent.com/NoUsername10/Sunlight_Visualizer/main/assets/readme/wall-sunlight-explained.svg)
+
+### Wall Sun Angle
+
+![Wall sun angle](https://raw.githubusercontent.com/NoUsername10/Sunlight_Visualizer/main/assets/readme/wall-sun-angle-explained.svg)
+
+### Radiation Types
+
+![Radiation types](https://raw.githubusercontent.com/NoUsername10/Sunlight_Visualizer/main/assets/readme/radiation-types-explained.svg)
+
+### Shading Demand
+
+![Shading demand](https://raw.githubusercontent.com/NoUsername10/Sunlight_Visualizer/main/assets/readme/shading-demand-explained.svg)
+
+### Roof Radiation
+
+![Roof radiation](https://raw.githubusercontent.com/NoUsername10/Sunlight_Visualizer/main/assets/readme/roof-radiation-explained.svg)
 
 ## Quick Facts
 
