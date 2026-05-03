@@ -150,28 +150,3 @@ SUN OVERRIDE ENABLED
 ```
 
 Then Force Sun Fallback is active. Turn it off in integration options unless you are testing.
-
-## GitHub Wiki Images Do Not Render
-
-This manual uses raw GitHub URLs for images. If an image does not show:
-
-| Check | Expected |
-|---|---|
-| Repository path | `NoUsername10/Sunlight_Visualizer` |
-| Branch | `main` |
-| Asset exists locally | File exists under `assets/` or `assets/readme/`. |
-| Asset exists on GitHub | The same file has been pushed to the GitHub `main` branch. |
-| URL starts with | `https://raw.githubusercontent.com/NoUsername10/Sunlight_Visualizer/main/` |
-
-If PNG links work but SVG links return `404`, the most likely cause is that the local `assets/readme/*.svg` files have not been pushed to GitHub yet.
-
-## Validation
-
-The repository includes validation workflows:
-
-| Workflow | Purpose |
-|---|---|
-| `.github/workflows/hacs.yaml` | HACS validation. |
-| `.github/workflows/hassfest.yaml` | Home Assistant Hassfest validation. |
-
-These validate integration packaging and metadata, not the wiki pages.
