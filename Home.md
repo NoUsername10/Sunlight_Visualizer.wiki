@@ -29,7 +29,6 @@ If you are installing for the first time:
 | [Energy HUD and Power Flow](Energy-HUD-and-Power-Flow) | Solar/home/grid values, roof power, grid flow, powerline pulses, compact HUD behavior. |
 | [Automation Examples](Automation-Examples) | Ready-to-adapt Home Assistant automations for blinds, awnings, HVAC, solar checks, and alerts. |
 | [Troubleshooting](Troubleshooting) | Fix card loading, wrong direction, missing entities, radiation issues, performance, and upload mistakes. |
-| [Upload to GitHub Wiki](Upload-to-GitHub-Wiki) | How to paste these local pages into the GitHub Wiki web editor. |
 
 ## What Sunlight Visualizer Creates
 
