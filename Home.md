@@ -1,8 +1,8 @@
 # Sunlight Visualizer User Manual
 
-Welcome to the GitHub Wiki manual for **Sunlight Visualizer**, a Home Assistant custom integration and Lovelace card for visualizing sunlight on your house, roof, walls, solar panels, and power flow.
+Welcome to the **Sunlight Visualizer** user manual.
 
-This wiki is intentionally more detailed than the README. It explains what each user-facing value means, when to change it, and how to use the sensors in dashboards and automations.
+Sunlight Visualizer is a Home Assistant custom integration and Lovelace card for visualizing sunlight on your house, roof, walls, solar panels, and power flow. This manual explains what each value means, when to change it, and how to use the sensors in dashboards and automations.
 
 ![Sunlight Visualizer overview](https://raw.githubusercontent.com/NoUsername10/Sunlight_Visualizer/main/assets/readme/sensor-guide-overview.svg)
 
@@ -37,8 +37,7 @@ If you are installing for the first time:
 | [Lovelace Card Manual](Lovelace-Card-Manual) | Card setup, visual editor settings, entity pickers, camera controls, visual behavior. |
 | [Energy HUD and Power Flow](Energy-HUD-and-Power-Flow) | Solar/home/grid values, roof power, grid flow, powerline pulses, compact HUD behavior. |
 | [Automation Examples](Automation-Examples) | Ready-to-adapt Home Assistant automations for blinds, awnings, HVAC, solar checks, and alerts. |
-| [Troubleshooting](Troubleshooting) | Fix card loading, wrong direction, missing entities, radiation issues, performance, and upload mistakes. |
-| [Upload to GitHub Wiki](Upload-to-GitHub-Wiki) | How to paste these local pages into the GitHub Wiki web editor. |
+| [Troubleshooting](Troubleshooting) | Fix card loading, wrong direction, missing entities, radiation issues, and performance problems. |
 
 ## What Sunlight Visualizer Creates
 
