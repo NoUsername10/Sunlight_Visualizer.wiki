@@ -25,10 +25,9 @@ If you are installing for the first time:
 | [Understanding Sunlight Values](Understanding-Sunlight-Values) | Wall alignment, wall sun angle, roof alignment, azimuth, elevation, and how to read them together. |
 | [Sensors and Entities](Sensors-and-Entities) | Every integration-created sensor, number, select, switch, and service field. |
 | [Radiation and Shading Sensors](Radiation-and-Shading-Sensors) | Optional Open-Meteo radiation sensors, shading demand, direct/total radiation, status values. |
-| [Lovelace Card Manual](Lovelace-Card-Manual) | Card setup, GUI editor, YAML basics, entity binding, camera controls, visual behavior. |
+| [Lovelace Card Manual](Lovelace-Card-Manual) | Card setup, visual editor settings, entity pickers, camera controls, visual behavior. |
 | [Energy HUD and Power Flow](Energy-HUD-and-Power-Flow) | Solar/home/grid values, roof power, grid flow, powerline pulses, compact HUD behavior. |
 | [Automation Examples](Automation-Examples) | Ready-to-adapt Home Assistant automations for blinds, awnings, HVAC, solar checks, and alerts. |
-| [Advanced YAML Reference](Advanced-YAML-Reference) | Advanced card keys grouped by behavior, with defaults and usage notes. |
 | [Troubleshooting](Troubleshooting) | Fix card loading, wrong direction, missing entities, radiation issues, performance, and upload mistakes. |
 | [Upload to GitHub Wiki](Upload-to-GitHub-Wiki) | How to paste these local pages into the GitHub Wiki web editor. |
 
@@ -39,7 +38,7 @@ Sunlight Visualizer has two parts:
 | Part | Purpose |
 |---|---|
 | Integration: `sunlight_visualizer` | Calculates sun position, wall alignment, roof alignment, optional radiation values, and configuration entities. |
-| Lovelace card: `custom:sunlight-visualizer-card` | Shows a 2.5D house with sun, shadows, roof/wall values, optional solar power, grid flow, and Energy HUD. |
+| Lovelace card: Sunlight Visualizer | Shows a 2.5D house with sun, shadows, roof/wall values, optional solar power, grid flow, and Energy HUD. |
 
 ## Main Visual Guides
 
@@ -64,10 +63,4 @@ These SVG diagrams are used throughout the manual:
 | Ceiling tilt | `10` | Roof or panel tilt angle in degrees. |
 | Update interval | `10` min | How often the integration recalculates values. |
 | Radiation sensors | Disabled | Optional Open-Meteo forecast radiation sensors. |
-| Card type | `custom:sunlight-visualizer-card` | Lovelace card type. |
-
-## Uploading This Manual
-
-These files are designed to be pasted into the GitHub Wiki web editor. Image links use absolute raw GitHub URLs from the main repo, so you do not need to upload images separately.
-
-See [Upload to GitHub Wiki](Upload-to-GitHub-Wiki) for the recommended upload order and page titles.
+| Card picker entry | Sunlight Visualizer | Add the card from the dashboard card picker. |
