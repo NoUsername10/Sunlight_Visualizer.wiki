@@ -36,6 +36,7 @@ The exact editor layout may change between releases, but these are the main sett
 |---|---|
 | Size | Card width, responsive scaling, and dashboard fit. |
 | Orientation | House direction, roof direction, roof tilt, and fixed-sun behavior. |
+| Surface % labels | Which sensor values are painted onto the wall and roof surfaces. |
 | Power | Roof power sensor, grid flow sensor, car charger sensor, and invert switches. |
 | Energy HUD | HUD visibility, compact behavior, roof alignment display, opacity. |
 | Auto-rotate | Default auto-rotate speed. |
@@ -85,6 +86,33 @@ Most orientation values should be set in the integration options first. The card
 | Fixed sun azimuth | `225` deg | Visual sun direction for fixed-sun mode. |
 
 For detailed setup guidance, see [Location and Orientation Setup](Location-and-Orientation-Setup).
+
+## Surface Percent Label Settings
+
+Surface percent labels control which values are painted directly onto the walls and roof in the card.
+
+| GUI setting | Default | Options | Meaning | When to change |
+|---|---:|---|---|---|
+| Wall % source | `Automatic` | `Automatic`, `Sun Alignment`, `Shading Demand` | Chooses which wall percentage is shown on each wall. | Use `Automatic` for most dashboards. |
+| Roof % source | `Roof Sun Alignment` | `Roof Sun Alignment`, `Roof Radiation Percentage`, `Roof Sunlight Alignment Percentage` | Chooses which roof percentage is shown on the roof. | Change when you want radiation-based or daily-peak roof context. |
+
+Wall % source behavior:
+
+| Option | What the card shows | Best for |
+|---|---|---|
+| Automatic | Shading Demand when all Open-Meteo wall shading sensors are available; otherwise Sun Alignment. | Most users, especially comfort dashboards. |
+| Sun Alignment | Geometric wall alignment with the sun. | Simple sunlight visualization without Open-Meteo radiation. |
+| Shading Demand | Comfort-oriented direct-sun shading need. | Blinds, awnings, and glare-focused dashboards. |
+
+Roof % source behavior:
+
+| Option | What the card shows | Best for |
+|---|---|---|
+| Roof Sun Alignment | Current geometric roof alignment. | Simple solar/roof visualization. |
+| Roof Radiation Percentage | Open-Meteo radiation on the roof as a percent of today's roof radiation peak. | Weather-aware roof/heat dashboards. |
+| Roof Sunlight Alignment Percentage | Current roof alignment compared with today's best possible roof alignment. | Solar timing and daily peak context. |
+
+If Open-Meteo radiation sensors are disabled, leave Wall % source on `Automatic`; the card will fall back to Sun Alignment.
 
 ## Power Settings
 
@@ -161,6 +189,18 @@ In the visual editor:
 | Powerline pulse | On |
 | Energy HUD enabled | On |
 
+### Comfort And Shading Card
+
+Use this when you want the walls to show values that are useful for blinds, awnings, or glare decisions.
+
+| Setting | Value |
+|---|---|
+| Wall % source | `Automatic` |
+| Open-Meteo radiation sensors | Enabled in integration options |
+| Energy HUD enabled | Optional |
+
+With this setup, the wall labels use Shading Demand when the Open-Meteo wall shading sensors are available. If they are not available, the card automatically falls back to Sun Alignment.
+
 ### Fixed Sun View
 
 In the integration options or card editor:
@@ -179,4 +219,4 @@ In the integration options or card editor:
 | Solar power is negative | Invert roof power. |
 | Grid flow arrow/pulse is backwards | Invert grid flow. |
 | Card is too large on mobile | Auto-scale width. |
-| HUD is too crowded | Energy HUD compact settings. |
+| HUD is too crowded | Energy HUD Auto compact or HUD opacity. |
