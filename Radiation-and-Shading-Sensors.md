@@ -11,6 +11,9 @@ Enable them when you want better comfort automations than geometry alone can pro
 | Value | Default | Meaning | When to enable |
 |---|---:|---|---|
 | `radiation_enabled` | `false` | Enables Open-Meteo radiation forecast sensors. | Enable for shading demand, direct radiation, total radiation, and roof radiation estimates. |
+| `remove_radiation_entities_on_disable` | On when shown | Removes Open-Meteo/radiation entities when you turn radiation sensors off. | Leave on if you want Home Assistant to clean up the optional radiation entities. |
+
+The remove option is shown when Open-Meteo radiation sensors are currently enabled and you are turning them off. It removes only Open-Meteo/radiation entities. Regular Sunlight Visualizer sensors, such as wall alignment, wall sun angle, roof alignment, and sun position, remain.
 
 When enabled, the integration fetches a 15-minute forecast for the local calendar day.
 
@@ -33,7 +36,7 @@ If a fetch fails, the integration keeps using the latest successful same-day for
 
 ## Direct vs Total Wall Radiation
 
-![Wall radiation explained](https://raw.githubusercontent.com/NoUsername10/Sunlight_Visualizer/main/assets/readme/radiation-types-explained.svg)
+![Wall radiation explained](https://raw.githubusercontent.com/NoUsername10/Sunlight_Visualizer/main/assets/readme/shading-demand-explained.svg)
 
 | Sensor type | Unit | Meaning | Automation use |
 |---|---:|---|---|
