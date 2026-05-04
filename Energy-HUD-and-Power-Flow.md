@@ -11,19 +11,17 @@ It is a visual dashboard feature. It does not replace Home Assistant Energy dash
 | Energy HUD enabled | On | Shows or hides the Energy HUD. | Turn off for a clean visual-only card. |
 | Auto compact | On | Automatically changes layout on smaller cards. | Leave on for responsive dashboards. |
 | Show roof alignment | On | Shows roof alignment inside the HUD. | Turn off if you want a smaller HUD. |
-| Compact threshold | `360` px | Width/height threshold for compact layout. | Adjust for custom card sizes. |
-| Ultra-compact threshold | `300` px | Threshold for small icon-style HUD behavior. | Adjust for very small cards. |
 | Opacity | `0.45` | HUD background opacity. Range is clamped from `0.12` to `0.95`. | Increase for readability, decrease for subtle overlay. |
 
 ## Small-Card Behavior
 
-When the card is below the ultra-compact size threshold, the HUD can switch to an info-button style mode.
+When **Auto compact** is enabled, the HUD automatically uses a smaller layout on smaller cards. On very small cards it can switch to a compact info-button style mode.
 
 | Card size | Behavior |
 |---|---|
-| Larger than compact threshold | Full HUD. |
-| Below compact threshold | Compact HUD. |
-| Below ultra-compact threshold | Icon/detail mode. |
+| Larger cards | Full HUD. |
+| Smaller cards | Compact HUD. |
+| Very small cards | Icon/detail mode. |
 
 ## Roof Power
 
@@ -54,9 +52,7 @@ Sign conventions vary by sensor. If the HUD or powerline pulse direction looks b
 |---|---:|---|---|
 | Powerline | On | Shows utility pole and powerline visuals. | Turn off for a simpler scene. |
 | Powerline pulse | On | Shows animated flow pulses. | Turn off if animation is distracting. |
-| Pulse interval | `5` seconds | Pulse interval. Minimum `1`. | Lower for more frequent pulses. |
-| Power pole X position | `2.2` | Utility pole X position. | Visual tuning. |
-| Power pole Z position | `2.2` | Utility pole Z position. | Visual tuning. |
+| Pulse interval | `5` seconds | Pulse interval. Minimum `1`, maximum `60`. | Lower for more frequent pulses. |
 
 ## Car Charging Visual
 
@@ -65,7 +61,6 @@ The frontend includes optional car/charger-related values.
 | GUI setting | Default | Meaning | When to change |
 |---|---:|---|---|
 | Mini EV car | On | Shows the small EV/car visual when supported. | Turn off if you do not want the car visual. |
-| EV car scale | `1.25` | Car visual scale. | Adjust visual size. |
 | Car charger sensor | None | Optional power sensor for car charging display. | Select your EV charger power sensor if available. |
 
 ## How The Card Chooses Flow
