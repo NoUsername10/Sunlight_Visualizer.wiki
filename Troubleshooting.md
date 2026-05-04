@@ -113,33 +113,34 @@ Symptoms:
 
 | Symptom | Fix |
 |---|---|
-| Solar production displays negative | Enable `roofPowerInvert`. |
-| Grid import/export direction looks backwards | Toggle `gridFlowInvert`. |
-| Powerline pulse direction looks wrong | Check `gridFlowInvert` first if grid flow is configured. |
+| Solar production displays negative | Enable **Invert roof power** in the card visual editor or integration options. |
+| Grid import/export direction looks backwards | Toggle **Invert grid flow** in the card visual editor. |
+| Powerline pulse direction looks wrong | Check **Invert grid flow** first if grid flow is configured. |
 
 ## Energy HUD Is Too Large Or Too Small
 
-Tune:
+Tune these in the card visual editor:
 
-| Key | Default | Effect |
-|---|---:|---|
-| `energyHudAutoCompact` | `true` | Allows responsive compact behavior. |
-| `energyHudCompactAtPx` | `360` | Compact threshold. |
-| `energyHudUltraCompactAtPx` | `300` | Icon/detail threshold. |
-| `energyHudOpacity` | `0.45` | HUD background visibility. |
+| GUI setting | Effect |
+|---|---|
+| Auto compact | Lets the HUD switch to smaller layouts on small cards. |
+| HUD opacity | Makes the HUD background more or less visible. |
+| Card width / Card height | Gives the HUD more or less room. |
+| Show roof alignment details | Turn off if you want a simpler HUD. |
 
 ## Card Is Slow
 
-Try:
+Try these visual editor changes first:
 
 | Change | Effect |
 |---|---|
-| Keep `autoScaleWidth: true` | Avoids oversized rendering on small screens. |
-| Disable auto-rotate | Reduces animation work. |
-| Set `skyCloudsEnabled: false` | Removes cloud animation. |
-| Set `sunBeamFlowEnabled: false` | Removes sunbeam flow animation. |
-| Set `powerlinePulseEnabled: false` | Removes power pulse animation. |
-| Keep `autoRotateAdaptiveEnabled: true` | Lets the card adapt to slow displays. |
+| Keep Auto-scale width enabled | Avoids oversized rendering on small screens. |
+| Stop auto-rotate | Reduces animation work. |
+| Turn off power pulse | Removes the powerline pulse animation. |
+| Turn off powerline and pole | Simplifies the scene. |
+| Hide the mini EV car | Reduces optional visual work on some devices. |
+
+Advanced card config also supports animation tuning keys, but those are not exposed in the current visual editor.
 
 ## Force Sun Fallback Is Still Showing
 
