@@ -77,8 +77,24 @@ After setup, check these in Home Assistant:
 |---|---|
 | Integration exists | **Settings > Devices & Services** shows Sunlight Visualizer. |
 | Sensors exist | Entity list contains wall/roof sun alignment sensors. |
-| Card loads | Dashboard shows the 2.5D house, not a custom element error. |
+| Card loads | Automatic mode shows the 3D loading screen and then the GLB house when supported, or safely shows the complete 2.5D house when 3D is unavailable. |
 | Location looks right | `Sun Coordinates` shows the active latitude/longitude source. |
 | Values update | Sun angle/alignment values change through the day. |
 
+To explore today's sun and shadows, open **Sun and shadow preview** with the clock button in the card. Drag the five-minute slider, then select **Now** to restore live visuals. This preview leaves the Home Assistant sensor values unchanged. See the [card manual](Lovelace-Card-Manual#sun-and-shadow-preview) for details.
+
 If something does not look right, go to [Troubleshooting](Troubleshooting).
+
+## Choose A Renderer
+
+The card editor provides three renderer choices:
+
+| Renderer | Behavior |
+|---|---|
+| Automatic | Default. Tests WebGL, loads the bundled GLB house, and safely falls back to the complete 2.5D scene if 3D is unavailable. |
+| 2.5D | Uses only the SVG scene. It does not create a WebGL context or download the GLB model. |
+| 3D | Uses the GLB/WebGL scene. It still falls back to 2.5D if renderer creation, context creation, or model loading fails. |
+
+Automatic and 3D show a real loading state while preparing the renderer and model. The card does not draw the SVG house underneath this loading screen, so it does not flash from one renderer to another.
+
+Cards without an explicit renderer selection use **Automatic**. Select **2.5D** manually if you prefer the previous SVG presentation.

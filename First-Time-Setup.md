@@ -77,6 +77,8 @@ For the first setup, keep these simple:
 | Roof power sensor | Leave empty unless you already know the sensor |
 | Grid flow sensor | Leave empty unless you already know the sensor |
 | Energy HUD | Leave enabled |
+| Renderer | Automatic |
+| 3D weather visuals | Disabled |
 
 You can tune these later from the visual editor or integration options.
 
@@ -89,7 +91,7 @@ You can tune these later from the visual editor or integration options.
 5. Add the card.
 6. Save.
 
-The card should show the house, sun, wall/roof values, and camera controls.
+The card should show a 3D loading state followed by the GLB house when WebGL is supported. If 3D is unavailable, Automatic mode safely shows the complete 2.5D house instead. Both renderers include the sun, wall/roof values, camera controls, and shared information overlays.
 
 Card help: [Lovelace Card Manual](Lovelace-Card-Manual).
 
@@ -100,6 +102,7 @@ Check these before changing more settings:
 | Check | What should happen |
 |---|---|
 | House appears | The card loads without a custom-card error. |
+| Renderer completes | Automatic mode finishes loading either the full 3D scene or the safe 2.5D fallback. |
 | Sun direction feels plausible | Morning/evening sun appears on the expected side. |
 | Correct wall gets sun | The lit wall matches the real sun direction. |
 | Roof value changes | Roof alignment changes through the day. |

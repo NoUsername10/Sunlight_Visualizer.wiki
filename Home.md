@@ -4,6 +4,8 @@ Welcome to the **Sunlight Visualizer** user manual.
 
 Sunlight Visualizer is a Home Assistant custom integration and Lovelace card for visualizing sunlight on your house, roof, walls, solar panels, and power flow. This manual explains what each value means, when to change it, and how to use the sensors in dashboards and automations.
 
+In the card, **Sun and shadow preview** lets you move through today's sun and shadows without changing live sensors or fetching more data. The bundled 3D roof and panels follow the configured roof direction and tilt. Optional 3D surroundings, background haze, and weather visuals add context around the house.
+
 ![Sunlight Visualizer overview](https://raw.githubusercontent.com/NoUsername10/Sunlight_Visualizer/main/assets/readme/sensor-guide-overview.svg)
 
 ## Start Here
@@ -23,6 +25,7 @@ If you are installing for the first time:
 | I want blinds/awning automation | [First Time Setup](First-Time-Setup), then [Understanding Sunlight Values](Understanding-Sunlight-Values), then [Automation Examples](Automation-Examples). |
 | I want solar/grid display | [First Time Setup](First-Time-Setup), then [Energy HUD and Power Flow](Energy-HUD-and-Power-Flow). |
 | I need to fix wrong wall/roof direction | [Location and Orientation Setup](Location-and-Orientation-Setup), then [Troubleshooting](Troubleshooting). |
+| I want to preview today's sun and shadows | [Lovelace Card Manual](Lovelace-Card-Manual#sun-and-shadow-preview). |
 
 ## Manual Pages
 
@@ -46,7 +49,7 @@ Sunlight Visualizer has two parts:
 | Part | Purpose |
 |---|---|
 | Integration: `sunlight_visualizer` | Calculates sun position, wall alignment, roof alignment, optional radiation values, and configuration entities. |
-| Lovelace card: Sunlight Visualizer | Shows a 2.5D house with sun, shadows, roof/wall values, optional solar power, grid flow, and Energy HUD. |
+| Lovelace card: Sunlight Visualizer | Shows either the complete SVG 2.5D scene or the full GLB/WebGL 3D scene, with sun, shadows, roof/wall values, optional solar power, grid flow, and Energy HUD. Automatic mode tries 3D first and safely falls back to 2.5D. |
 
 ## Main Visual Guides
 
@@ -86,4 +89,6 @@ Use these diagrams as a quick visual reference for the main Sunlight Visualizer 
 | Ceiling tilt | `10` | Roof or panel tilt angle in degrees. |
 | Update interval | `10` min | How often the integration recalculates values. |
 | Radiation sensors | Disabled | Optional Open-Meteo forecast radiation sensors. |
+| Renderer | Automatic | Tries the full 3D scene first and safely uses 2.5D if WebGL or the bundled model is unavailable. Select 2.5D manually if you prefer the SVG presentation. |
+| 3D weather visuals | Disabled | Optional Open-Meteo clouds, rain, snow, fog, wind gusts, and lightning for the GLB renderer only. |
 | Card picker entry | Sunlight Visualizer | Add the card from the dashboard card picker. |

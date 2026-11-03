@@ -26,6 +26,33 @@ Manual resource:
 | URL | `/sunlight_visualizer/sunlight-visualizer-card.js` |
 | Type | `module` |
 
+## Automatic Mode Uses 2.5D
+
+Automatic mode attempts the full 3D renderer first. It switches the complete card to 2.5D when WebGL, renderer creation, context creation, or the bundled GLB model is unavailable.
+
+Check:
+
+| Check | Expected |
+|---|---|
+| Loading screen | Shows renderer preparation and real model download progress when available. |
+| Browser WebGL | WebGL2 is enabled and the browser has not exhausted its available WebGL contexts. |
+| Bundled model | `/sunlight_visualizer/models/experimental-house.glb` loads without a `404` response. |
+| Integration files | The `www/models/experimental-house.glb` file exists inside the installed integration. A clean HACS install includes it automatically. |
+| Browser cache | Reload after updating the integration so the versioned card resource is imported. |
+
+The fallback is intentional and applies to the whole renderer: 3D is not layered over a hidden SVG scene. The same card instance avoids repeated 3D retries after a confirmed failure.
+
+To test only the SVG renderer, select **2.5D** in the visual editor. This performs no WebGL probe and does not download the model. To retry 3D after correcting the underlying problem, reload the dashboard or recreate the card instance.
+
+## 3D Loading Screen Does Not Finish
+
+| Symptom | Action |
+|---|---|
+| Percentage stops and a fallback message appears | Check the model request in the browser network panel and verify it did not fail. |
+| Progress bar moves without a percentage | This is normal when the server does not provide total download size. |
+| Reload fixes a blank or lost scene | Check browser warnings for lost or exhausted WebGL contexts and close other graphics-heavy dashboard views. |
+| Explicit 3D falls back to 2.5D | Treat the displayed fallback as a real 3D initialization failure; inspect the accompanying browser warning for its stage and cause. |
+
 ## Card Appears But Values Are Missing
 
 Likely causes:

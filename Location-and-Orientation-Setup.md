@@ -78,6 +78,8 @@ House angle: 285
 
 Roof direction means the side where the roof slopes down.
 
+Choose the downhill side while looking at the house from its configured front. The bundled 3D roof and panels rotate with this setting, so the visual slope matches the 2.5D view and the roof calculation. This does not change the geometry of a user-supplied GLB model.
+
 | Value | Default | Options | Meaning | When to change it |
 |---|---:|---|---|---|
 | `roof_direction` | `front` | `front`, `back`, `left`, `right` | The downhill side of the roof relative to the front wall. | Change until the visual roof and roof sensors match your real roof/panels. |
@@ -96,6 +98,8 @@ Roof direction means the side where the roof slopes down.
 | Value | Default | Range | Meaning | When to change it |
 |---|---:|---|---|---|
 | `ceiling_tilt` | `10` deg | `0` to `90` deg | Roof or solar-panel tilt. `0` is flat, `90` is vertical. | Set to your roof pitch or panel tilt for better roof alignment values. |
+
+Calculations continue to use the full configured range through 90°. The bundled 3D roof is capped visually at 75°; values above 75° therefore have a steeper calculated angle than the displayed roof. The 2.5D view and sensor values continue to use the configured angle.
 
 ### Practical Example
 

@@ -1,10 +1,10 @@
 # Lovelace Card Manual
 
-The Lovelace card renders the Sunlight Visualizer house, sun, shadows, roof/wall values, camera controls, optional roof power, grid flow, and Energy HUD.
+The Lovelace card renders the Sunlight Visualizer house, sun, shadows, roof/wall values, camera controls, optional roof power, grid flow, and Energy HUD. It provides a complete SVG 2.5D renderer and a full GLB/WebGL 3D renderer.
 
 This page assumes users configure the card through the Home Assistant dashboard GUI and the card visual editor.
 
-![Visual card configuration](https://raw.githubusercontent.com/NoUsername10/Sunlight_Visualizer/main/assets/visual-card-configuration.png)
+![Visual card configuration](https://raw.githubusercontent.com/NoUsername10/Sunlight_Visualizer/main/assets/visual-card-configuration-1.png)
 
 ## Add The Card
 
@@ -35,14 +35,36 @@ The exact editor layout may change between releases, but these are the main sett
 | Section | What it controls |
 |---|---|
 | Size | Card width, responsive scaling, and dashboard fit. |
+| Renderer | Automatic, strict 2.5D, or full 3D rendering. |
 | Orientation | House direction, roof direction, roof tilt, and fixed-sun behavior. |
 | Surface % labels | Which sensor values are painted onto the wall and roof surfaces. |
 | Power | Roof power sensor, grid flow sensor, car charger sensor, and invert switches. |
 | Energy HUD | HUD visibility, compact behavior, roof alignment display, opacity. |
 | Auto-rotate | Default auto-rotate speed. |
 | Camera | Save and restore the current view. |
+| 3D weather | Optional weather strength and test controls for the GLB scene. |
 
-![Visual card configuration page 2](https://raw.githubusercontent.com/NoUsername10/Sunlight_Visualizer/main/assets/visual-card-configuration1.png)
+![Visual card configuration page 2](https://raw.githubusercontent.com/NoUsername10/Sunlight_Visualizer/main/assets/visual-card-configuration-2.png)
+
+## Renderer Settings
+
+Cards without an explicit renderer selection use **Automatic**.
+
+| GUI setting | Default | Meaning |
+|---|---:|---|
+| Renderer | `Automatic` | Chooses between the complete SVG 2.5D scene and the full GLB/WebGL 3D scene. |
+
+Renderer behavior:
+
+| Option | What the card does |
+|---|---|
+| Automatic | Tests WebGL and loads the bundled GLB model. If renderer creation, WebGL context creation, or model loading fails, the whole card safely switches to 2.5D. |
+| 2.5D | Creates no Three.js renderer or WebGL context and does not request the GLB model. |
+| 3D | Creates no hidden SVG house. It uses the full GLB scene but still falls back safely if 3D cannot initialize. |
+
+Automatic and 3D display a dedicated loading screen while preparing the renderer and model. Download percentage is shown when the server provides the total size; otherwise the progress bar is indeterminate. The SVG house is not rendered underneath the loading screen.
+
+Select **2.5D** manually if you prefer the previous SVG presentation.
 
 ## Size Settings
 
@@ -66,6 +88,16 @@ The card includes on-card camera controls.
 | Double tap card | Starts auto-rotate. |
 | Single tap during auto-rotate | Stops auto-rotate. |
 
+The camera controls fade after a short idle period and reappear when you interact with the card. The clock button stays visible while the sun and shadow preview is open.
+
+## Sun and Shadow Preview
+
+Select the clock button to open **Sun and shadow preview**. The slider covers today from 00:00 to 24:00 in five-minute steps and opens at the current local time. Moving it previews the sun position, scene lighting and shadows in both 3D and 2.5D. The wall and roof signs show **Sun Alignment · Preview** for the selected time.
+
+The preview uses today's sun profile already supplied with the normal integration data. Opening and moving the slider do not request weather, history, or other network data. Home Assistant sensor states remain live and unchanged. The preview does not estimate weather effects, radiation, or Shading Demand for the selected time.
+
+Select **Now** to restore the live scene while leaving the panel open. Select the clock button again to close the panel and return to live mode. The clock remains visible while the panel is open; the other camera controls can still fade when idle.
+
 Related integration entities:
 
 | Entity | Default | Range | Meaning |
@@ -80,8 +112,8 @@ Most orientation values should be set in the integration options first. The card
 | GUI setting | Default | Meaning |
 |---|---:|---|
 | House direction / House angle | `180` deg in integration | Direction the front wall faces. |
-| Roof direction | `front` | Side where the roof slopes down. |
-| Ceiling / roof tilt | `10` deg in integration | Roof or solar-panel tilt. |
+| Roof direction | `front` | Side where the roof slopes down, relative to the front wall. The bundled 3D roof and panels follow this direction. |
+| Ceiling / roof tilt | `10` deg in integration | Roof or solar-panel tilt for calculations. The bundled 3D roof follows it visually up to 75°. |
 | Fixed sun position | Off | Keeps sun azimuth visually fixed and rotates the scene instead. |
 | Fixed sun azimuth | `225` deg | Visual sun direction for fixed-sun mode. |
 
@@ -152,6 +184,17 @@ Recommended values:
 | Normal | `20` to `25` deg/sec |
 | Fast check | `30` to `45` deg/sec |
 
+## Optional 3D Weather
+
+3D weather is a separate visual add-on for the GLB renderer. First enable **3D weather visuals** in the integration options, then choose the visual strength in the card editor.
+
+| GUI setting | Default | Meaning |
+|---|---:|---|
+| 3D weather visuals | `Automatic` | Adapts cloud, rain, snow, fog, wind-gust leaf, and lightning effects to current Open-Meteo weather. |
+| Weather test controls | Off | Temporarily overrides individual effects for visual testing before deployment. |
+
+The weather effects do not alter the 2.5D renderer. Selecting 2.5D or disabling the integration weather option leaves the core sunlight visualization unchanged.
+
 ## Practical GUI Setups
 
 ### Simple Sunlight Card
@@ -220,3 +263,4 @@ In the integration options or card editor:
 | Grid flow arrow/pulse is backwards | Invert grid flow. |
 | Card is too large on mobile | Auto-scale width. |
 | HUD is too crowded | Energy HUD Auto compact or HUD opacity. |
+| Automatic shows 2.5D | Check the browser for WebGL support and confirm the bundled GLB model can load. See Troubleshooting. |
